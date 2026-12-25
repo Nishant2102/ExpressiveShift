@@ -49,83 +49,21 @@ Similarly, a difference vector for "eyeglasses" is used to add glasses to a face
 
 ---
 
-## ⚙️ Installation & Usage
+## Run the notebook
 
-### Prerequisites
-To run the Jupyter notebook and replicate the results, you need the following dependencies:
+Use Python 3.11 and a compatible PyTorch installation. GPU acceleration is useful for training.
 
--   **Python**: 3.12+
--   **PyTorch**: 2.3.0+
--   **torchvision**: 0.18.0+
--   **matplotlib**: 3.8.4+
--   **numpy**: 1.26.4+
+```bash
+git clone https://github.com/Nishant2102/ExpressiveShift.git
+cd ExpressiveShift
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+jupyter lab Model_on_Celeba.ipynb
+```
 
-### Steps to Run
+Prepare the CelebA dataset under the root passed to `get_dataloaders_celeba` in the notebook. Follow the dataset's usage terms. Check local data and checkpoint paths before running cells in order. The helper modules implement data loading, training, evaluation and plotting. The repository includes a model checkpoint, not the training dataset.
 
-1.  Clone this repository:
-    ```bash
-    git clone [https://github.com/Nishant2102/ExpressiveShift.git](https://github.com/Nishant2102/ExpressiveShift.git)
-    ```
+## Interpreting the examples
 
-2.  Navigate to the project directory:
-    ```bash
-    cd ExpressiveShift
-    ```
-
-3.  (Optional but Recommended) Set up a virtual environment:
-    ```bash
-    python -m venv venv
-    source venv/bin/activate
-    ```
-
-4.  Install the required libraries:
-    ```bash
-    pip install -r requirements.txt
-    ```
-
-5.  Launch the Jupyter Notebook:
-    ```bash
-    jupyter notebook
-    ```
-
-6.  Open and run the **`Model_on_Celeba.ipynb`** notebook to see the model being trained and used for face attribute manipulation.
-
----
-
-## 📂 Repository Structure
-
-ExpressiveShift/
-
-├── Model_on_Celeba.ipynb   # Main notebook with the VAE implementation and face manipulation logic
-
-├── helper_data.py          # Utility functions for data loading, preprocessing, and calculating average faces
-
-├── helper_plotting.py      # Utility functions for plotting and visualizing images and results
-
-├── helper_train.py         # Utility functions for training the VAE model
-
-├── helper_utils.py         # Utility functions for setting seeds and ensuring reproducibility
-
-├── LICENSE                 # MIT License file
-
-├── README.md               # This README file
-
-└── requirements.txt        # List of Python dependencies
-
-
-
----
-
-## 🤝 Contribution
-
-Feel free to open an issue or submit a pull request if you have suggestions for improvements, bug fixes, or new features.
-
----
-
-## 📄 License
-
-This project is open-source and available under the **MIT License**. For more information, see the `LICENSE` file.
-
----
-
-**Note:** The CelebA dataset is not included in this repository. You will need to download and configure it separately to run the notebook.
+Compare the input and its unmodified reconstruction before inspecting an attribute shift. Reconstruction blur and correlated changes to other facial features can affect the result. The notebook provides qualitative examples, not a quantitative accuracy benchmark.
